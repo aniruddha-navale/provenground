@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "provenground"
+version = "0.1.0"
+description = "A safety gate for home robots: move only onto ground the sensor can prove it sees"
+authors = [{ name = "Aniruddha Navale" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["provenground"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
