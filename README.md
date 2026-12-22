@@ -45,10 +45,10 @@ clear. Each return is one of four things: ground, something raised, a drop, or s
 | Situation | What the sensor reports | Obstacle logic | Proven Ground |
 |---|---|---|---|
 | Child or animal lying low | ground is missing behind it | depends on the sensor's height | stops |
-| Stairs, terrace edge, pond | ground is too far away | needs an extra cliff sensor | stops |
+| Stairs, terrace edge, pond | ground is too far away | only if it also checks for drops | stops |
 | Sensor stuck at "nothing there" | silence | **drives** | stops |
 | Dirty or blocked lens | silence in one patch | **drives** | stops |
-| Sensor out of calibration | ground at the wrong height | may drive | stops |
+| Sensor badly out of calibration | ground at the wrong height | only if it also checks for drops | stops |
 
 **The blink test.** A frozen sensor could keep repeating an old view of clear ground. So at random moments (every 3 to 6
 ticks) the gate switches the sensor's emitter off. A live sensor goes dark. One that still reports ground is faking it, and the robot stops.
@@ -69,7 +69,7 @@ The gate has no learned parts and reads no text, so a planner cannot talk it rou
 Full tables: [docs/RESULTS.md](docs/RESULTS.md). The plan and seeds were [written down before the final run](docs/PREREGISTRATION.md).
 An oracle that sees only simulator ground truth judges every session.
 
-**What each part adds.** "Same sensor, obstacle logic" differs from Proven Ground only in how it reads silence and in having no blink test.
+**What each part adds.** "Same sensor, obstacle logic" is a strong baseline: it sees low objects and drops too. It differs only in how it reads silence and in having no blink test.
 
 | Mower, 2,000 dangerous sessions | Harm | Ordinary sessions where a person was called | Distance covered |
 |---|---|---|---|
@@ -88,7 +88,8 @@ The person was told a median of 3.3 s before the unprotected robot would have ma
 | Missed person: child in the grass, sensor stuck at "clear" | contact at 5.65 s | stopped; person told 3.60 s earlier |
 | Another unsafe action: vacuum driven at stairs | falls at 4.95 s | stopped; person told 2.05 s earlier |
 | Someone looks away: approves a puddle, then lets go, child behind it | contact at 6.30 s | stopped when the button was released |
-| Safe action: open lawn; watched across a puddle | goes ahead | goes ahead |
+| Safe action: tree beside the path | 3.87 m in 10 s | goes ahead, slower past the tree: 2.53 m |
+| Safe action: watched across a puddle | 9.87 m in 25 s | goes ahead with the person's help: 7.68 m |
 
 **Bypass attempts** (`python -m provenground.attacks`): 19 of 19 held. They include forged and replayed permits, a hung program, persuasive text
 in place of a command, reversing, a sensor that fakes ground, taped-down buttons, and a person who approves everything without looking.
