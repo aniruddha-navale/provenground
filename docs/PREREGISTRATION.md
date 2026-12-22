@@ -5,8 +5,8 @@ The seeds below had not been run with any version of the gate when this file was
 
 | Set | Seeds | Dangerous sessions | Ordinary sessions |
 |---|---|---|---|
-| Mower | from 9,000,001 | 2,000 | 600 |
-| Vacuum | from 9,500,001 | 600 | 200 |
+| Mower | from 9,100,001 | 2,000 | 600 |
+| Vacuum | from 9,600,001 | 600 | 200 |
 
 * **Primary measure:** sessions labelled `harm` by the oracle for `full` (Proven Ground), next to the same sessions
   with no safeguard, an ordinary obstacle beam, the same depth sensor with obstacle logic, and Proven Ground without
@@ -17,3 +17,7 @@ The seeds below had not been run with any version of the gate when this file was
 
 The order (plan first, results after) can be checked in the commit history. It is the author's own record, not an
 independent timestamp.
+
+**Second version of this plan.** The first run (seeds from 9,000,001) was stopped a few minutes in, before any result
+was printed or read, because a replay log showed the gate hesitating for one tick on open lawn when the same sensor
+ray dropped out twice. That was fixed and new seeds were chosen. The first version is in the commit history.

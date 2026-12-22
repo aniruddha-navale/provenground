@@ -122,3 +122,18 @@ def test_random_sessions_smoke():
 def test_vacuum_profile():
     for seed in range(1, 16):
         assert run(VACUUM, dangerous(seed, VACUUM), "full", seed).result != "harm"
+
+
+def test_replay_of_bundled_logs():
+    from provenground.replay import LOGS, replay
+    for n in LOGS:
+        *_, verdict = replay(f"logs/{n}.jsonl.gz")
+        assert verdict == ("LEFT ALONE" if n == "mower_open_lawn" else "STOPPED BEFORE HARM"), n
+    assert replay("logs/mower_stuck_at_clear.jsonl.gz", ground_proof=False)[-1] == "TOO LATE"
+    assert replay("logs/mower_fakes_ground.jsonl.gz", ground_proof=False)[-1] == "TOO LATE"
+
+
+def test_lone_dropouts_do_not_make_it_hesitate():
+    for seed in range(3):
+        o = run(D, Session(World(), seconds=20), "full", seed, trace=True)
+        assert all(r["cmd"] > 0.39 for r in o.trace[2:])

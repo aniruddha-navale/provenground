@@ -71,15 +71,21 @@ class Gate:
         dist = np.where(valid, np.minimum(dist, R.ground_d), R.ground_d)
         return lab, dist
 
-    def _confirm(self, bad):
-        """Drop isolated one-tick outliers: keep a bad ray if two neighbours agree or it repeats."""
+    def _confirm(self, bad, lab):
+        """Drop isolated outliers: keep a bad ray if two neighbours agree or it repeats.
+
+        A lone wrong height must repeat once. A lone silent ray must repeat twice, since every depth
+        sensor loses single rays at random; a real gap in the ground silences its neighbours too."""
         p = np.pad(bad.astype(np.int8), 1)
         n = (p[:-2, :-2] + p[:-2, 1:-1] + p[:-2, 2:] + p[1:-1, :-2] + p[1:-1, 2:]
              + p[2:, :-2] + p[2:, 1:-1] + p[2:, 2:])
         keep = bad & (n >= 2)
         if self._prev_bad is not None:
-            keep |= bad & self._prev_bad
-        self._prev_bad = bad
+            one, two = self._prev_bad
+            keep |= bad & one & ((lab != SILENT) | two)
+            self._prev_bad = (bad, one)
+        else:
+            self._prev_bad = (bad, np.zeros_like(bad))
         return keep
 
     def _ingest(self, scan, t, blinked):
@@ -91,7 +97,7 @@ class Gate:
         if blinked:
             # The emitter was off, so an honest sensor has nothing to report.
             alive = np.mean(np.isfinite(scan) & (scan < self.dev.max_range * 0.999)) < 0.02
-            if not alive:
+            if not alive and self.opt.blink:
                 self.sensor_fault = "sensor still reports ground with its emitter off"
             else:
                 self._alive_t = t
@@ -113,7 +119,7 @@ class Gate:
         bad = lab != GROUND
         if not self.opt.ground_proof:
             bad = lab == RAISED if not self.opt.see_drops else (lab == RAISED) | (lab == DROP)
-        self._last = (np.where(self._confirm(bad), lab, GROUND), dist, t)
+        self._last = (np.where(self._confirm(bad, lab), lab, GROUND), dist, t)
 
     def _still(self, t, x, y, pose, new_scan):
         """Which raised points were already there still_time ago? Unknown history counts as moving."""
