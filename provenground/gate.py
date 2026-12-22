@@ -165,6 +165,7 @@ class Gate:
                 self._until_blink = int(self.rng.integers(d.blink_min, d.blink_max + 1))
 
         ahead, ahead_kind = "", GROUND
+        horizon = float(self.rays.ground_d[-1])
 
         def out(v, w, reason, kind=GROUND, proven=math.inf):
             return Decision(v, w, reason, kind, proven, ahead, ahead_kind, self.sensor_fault, blink)
@@ -196,7 +197,6 @@ class Gate:
         seen = lab != GROUND
         if waive_silent:
             seen &= lab != SILENT
-        horizon = float(self.rays.ground_d[-1])
         v, why, kind, proven = v_req, "proven", GROUND, horizon
         cap = self._cap(horizon - d.margin, T, 0.0)
         if cap < v:

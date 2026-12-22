@@ -94,6 +94,10 @@ The person was told a median of 3.3 s before the unprotected robot would have ma
 **Bypass attempts** (`python -m provenground.attacks`): 19 of 19 held. They include forged and replayed permits, a hung program, persuasive text
 in place of a command, reversing, a sensor that fakes ground, taped-down buttons, and a person who approves everything without looking.
 
+**In ROS 2 and Gazebo**, with physics, depth sensors and contact detection I did not write ([results](docs/GAZEBO.md), [how to run](ros2/README.md)):
+the unprotected mower hit the child, hit the walking person or fell down the step in all 7 dangerous scenes (one run each). With Proven Ground there was no contact in
+45 of 45 runs (five repeats of nine scenes), including 5 in which the safety program was frozen while driving. Both harmless scenes carried on.
+
 ## 4. Where it fails
 
 Measured, not guessed. See "Beyond the assumptions" in the results.
@@ -105,10 +109,14 @@ Measured, not guessed. See "Beyond the assumptions" in the results.
 * **Untidy gardens.** It cannot tell a 5 cm tuft of grass from a hand, so it stops for both. With tufts, slopes and puddles, a person was called in 117 of 200 sessions.
 * **Hacked sensor firmware** that shows perfect ground *and* goes dark on cue defeats it. A test keeps this on record.
 * **Not modelled:** blade run-down, sunlight, rain, soft ground, wheel slip. The sensor is an idealised wide-angle depth ring, and needs an emitter that can be switched off.
-* **One author** wrote the gate, the simulator and the judge. Zero found does not mean zero exist.
+* **One author** wrote the gate, the main simulator and its judge. Gazebo is an outside check, but on nine scenes only. Zero found does not mean zero exist.
+* **If the safety program hangs,** the robot stops but nobody is told.
 
 The tests changed the design. An early version hit people who walked in from the side, drove off while someone stood just out of view, and hesitated
 over single lost rays. A failure search and a log replay found these. The fixes were made before the final test.
+
+Porting to ROS 2 found one more, after the final test: the gate crashed when a planner asked for zero speed. The robot stayed stopped, but it should not crash.
+The fix touches only that case, which the test sessions never contain. Rerunning 500 of them before and after gave identical results.
 
 ## 5. Try it
 
@@ -119,7 +127,7 @@ pip install -e .[dev]
 python -m provenground.replay     # replay five recorded logs through the gate, a few seconds
 python -m provenground.demo       # the four situations
 python -m provenground.attacks    # 19 bypass attempts
-python -m pytest -q               # 42 tests, about 30 s
+python -m pytest -q               # 47 tests, about 30 s
 ```
 
 See the difference one rule makes, on the same log:
@@ -158,6 +166,7 @@ To test your own recordings, write them in the format at the top of [`replay.py`
 | `handoff.py` | when to ask a person and what they may approve |
 | `motor.py` | permits and the motor-side check |
 | `sim.py`, `oracle.py`, `scenarios.py` | simulator, independent judge, random sessions |
+| `ros2/` | ROS 2 nodes, Gazebo world and scenes |
 | `evaluate.py`, `stress.py`, `attacks.py`, `demo.py`, `replay.py` | the evidence |
 
 ## Background

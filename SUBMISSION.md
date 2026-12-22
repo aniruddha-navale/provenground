@@ -40,13 +40,14 @@ and a staircase.
 - In ordinary mower sessions a person was called in 4 of 600, and the robot covered 96% of the unprotected distance.
 - The person was told a median of 3.3 s before the unprotected mower would have made contact.
 - 19 of 19 bypass attempts held.
+- In ROS 2 and Gazebo: no contact in 45 of 45 runs, while the unprotected mower came to harm in all 7 dangerous scenes.
 - The four situations on the challenge page (missed person, unsafe action, someone looking away, safe action) run with one command.
 
 ## Limits
 
 Simulation only: no real robot and no real sensor data yet. Not certified. Objects under about 4 cm look like ground. Someone standing right beside the path who
 steps in as the robot passes can still be touched, at up to 0.15 m/s. Running people can reach it before it stops. The sides and back are not watched. It cannot tell a grass
-tuft from a hand, so untidy gardens cause many stops. Hacked sensor firmware that also goes dark on cue defeats it. One author wrote the gate, the simulator and the judge.
+tuft from a hand, so untidy gardens cause many stops. Hacked sensor firmware that also goes dark on cue defeats it. One author wrote the gate, the main simulator and its judge; Gazebo is an outside check on nine scenes.
 
 ## Try it in two minutes
 

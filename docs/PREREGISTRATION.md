@@ -21,3 +21,6 @@ independent timestamp.
 **Second version of this plan.** The first run (seeds from 9,000,001) was stopped a few minutes in, before any result
 was printed or read, because a replay log showed the gate hesitating for one tick on open lawn when the same sensor
 ray dropped out twice. That was fixed and new seeds were chosen. The first version is in the commit history.
+
+**After the final test.** `gate.py` was changed once more: a request for zero speed no longer crashes it. No test session contains such a request,
+and 500 sessions from the final sets gave identical results before and after, so the reported numbers stand.

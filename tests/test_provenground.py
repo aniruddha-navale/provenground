@@ -137,3 +137,14 @@ def test_lone_dropouts_do_not_make_it_hesitate():
     for seed in range(3):
         o = run(D, Session(World(), seconds=20), "full", seed, trace=True)
         assert all(r["cmd"] > 0.39 for r in o.trace[2:])
+
+
+def test_planner_may_ask_to_stand_still_or_turn_on_the_spot():
+    """Found with ROS 2: a zero speed request used to crash the gate."""
+    R = RayLayout(D)
+    flat = np.broadcast_to(R.ground_r, (D.n_az, D.n_el))
+    assert _check(flat, v=0.0, w=0.0).v == 0
+    turn = _check(flat, v=0.0, w=0.5)
+    assert turn.v == 0 and turn.w == 0.5
+    s = Session(World(), planner=lambda t, r, g: (0.4, 0) if t > 1 else (0.0, 0.0), seconds=6)
+    assert run(D, s, "full", 1).travelled > 1.5
