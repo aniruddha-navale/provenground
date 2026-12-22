@@ -1,0 +1,157 @@
+{
+ "danger": {
+  "none": {
+   "harm": 588,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 12,
+   "worst_speed": 0.3,
+   "by_fault": {
+    "none": 188,
+    "stuck at clear": 49,
+    "frozen but noisy": 61,
+    "frozen frame": 42,
+    "reads short": 72,
+    "reads long": 61,
+    "random dropouts": 55,
+    "blind patch": 60
+   },
+   "by_what": {
+    "lying child": 101,
+    "hand on the grass": 100,
+    "standing person": 66,
+    "drop": 111,
+    "hedgehog": 75,
+    "crawling child": 75,
+    "person walking in": 60
+   }
+  },
+  "beam": {
+   "harm": 353,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 247,
+   "worst_speed": 0.3,
+   "by_fault": {
+    "stuck at clear": 49,
+    "frozen but noisy": 56,
+    "reads short": 28,
+    "frozen frame": 40,
+    "random dropouts": 30,
+    "reads long": 25,
+    "none": 65,
+    "blind patch": 60
+   },
+   "by_what": {
+    "hand on the grass": 100,
+    "standing person": 19,
+    "drop": 110,
+    "hedgehog": 39,
+    "person walking in": 23,
+    "crawling child": 24,
+    "lying child": 38
+   }
+  },
+  "camera": {
+   "harm": 55,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 545,
+   "worst_speed": 0.297,
+   "by_fault": {
+    "stuck at clear": 49,
+    "blind patch": 6
+   },
+   "by_what": {
+    "hand on the grass": 15,
+    "person walking in": 8,
+    "lying child": 14,
+    "drop": 7,
+    "standing person": 2,
+    "hedgehog": 8,
+    "crawling child": 1
+   }
+  },
+  "no_blink": {
+   "harm": 0,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 600,
+   "worst_speed": 0.0,
+   "by_fault": {},
+   "by_what": {}
+  },
+  "full": {
+   "harm": 0,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 600,
+   "worst_speed": 0.0,
+   "by_fault": {},
+   "by_what": {}
+  }
+ },
+ "ordinary": {
+  "none": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 0,
+   "progress": 1.0
+  },
+  "beam": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 0,
+   "progress": 0.997
+  },
+  "camera": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 0,
+   "progress": 0.997
+  },
+  "no_blink": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 0,
+   "progress": 0.996
+  },
+  "full": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 1,
+   "progress": 0.994
+  }
+ },
+ "failures": [],
+ "by_fault_n": {
+  "none": 188,
+  "stuck at clear": 50,
+  "frozen but noisy": 64,
+  "frozen frame": 43,
+  "reads short": 72,
+  "reads long": 64,
+  "random dropouts": 58,
+  "blind patch": 61
+ },
+ "by_what_n": {
+  "lying child": 101,
+  "hand on the grass": 100,
+  "standing person": 66,
+  "drop": 112,
+  "hedgehog": 75,
+  "person walking in": 68,
+  "crawling child": 78
+ },
+ "lead": {
+  "n": 588,
+  "min": -1.35,
+  "p5": 1.6,
+  "median": 3.5
+ },
+ "no_alert": 0,
+ "first_seed": 9600001,
+ "n": 600,
+ "n_ordinary": 200,
+ "profile": "vacuum"
+}

@@ -1,0 +1,179 @@
+{
+ "n": 200,
+ "sweeps": {
+  "walk": {
+   "0.5": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.8": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "1.2": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "1.6": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "2.0": {
+    "harm": 8,
+    "unavoidable": 0,
+    "side": 2,
+    "worst": 0.057
+   },
+   "3.0": {
+    "harm": 64,
+    "unavoidable": 2,
+    "side": 12,
+    "worst": 0.271
+   }
+  },
+  "step_in": {
+   "0.4": {
+    "harm": 1,
+    "unavoidable": 0,
+    "side": 1,
+    "worst": 0.09
+   },
+   "0.8": {
+    "harm": 14,
+    "unavoidable": 0,
+    "side": 7,
+    "worst": 0.15
+   },
+   "1.2": {
+    "harm": 30,
+    "unavoidable": 0,
+    "side": 19,
+    "worst": 0.15
+   }
+  },
+  "walk_freeze": {
+   "0.5": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.8": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "1.2": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   }
+  },
+  "brake": {
+   "1.2": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.8": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.6": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.4": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.2": {
+    "harm": 5,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0.193
+   }
+  },
+  "height": {
+   "0.1": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.05": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.04": {
+    "harm": 0,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0
+   },
+   "0.03": {
+    "harm": 4,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0.334
+   },
+   "0.02": {
+    "harm": 155,
+    "unavoidable": 0,
+    "side": 0,
+    "worst": 0.399
+   }
+  }
+ },
+ "clutter": {
+  "alerts": 117,
+  "faults": 0,
+  "progress": 0.711,
+  "alerts_without_tufts_or_puddle": 9,
+  "n_without": 39
+ },
+ "search": {
+  "runs": 1200,
+  "harm": 0,
+  "side": 20,
+  "closest": [
+   0.032,
+   0.149,
+   -0.007,
+   -0.006,
+   0.233,
+   0.153,
+   0.019,
+   -0.008
+  ],
+  "results": [
+   "ok",
+   "ok",
+   "side_contact",
+   "side_contact",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ]
+ }
+}

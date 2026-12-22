@@ -1,0 +1,168 @@
+{
+ "danger": {
+  "none": {
+   "harm": 2000,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 0,
+   "worst_speed": 0.4,
+   "by_fault": {
+    "frozen but noisy": 184,
+    "random dropouts": 208,
+    "stuck at clear": 227,
+    "frozen frame": 206,
+    "none": 579,
+    "blind patch": 212,
+    "reads long": 182,
+    "reads short": 202
+   },
+   "by_what": {
+    "crawling child": 271,
+    "lying child": 260,
+    "hedgehog": 277,
+    "standing person": 271,
+    "person walking in": 242,
+    "drop": 409,
+    "hand on the grass": 270
+   }
+  },
+  "beam": {
+   "harm": 1545,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 455,
+   "worst_speed": 0.4,
+   "by_fault": {
+    "random dropouts": 140,
+    "stuck at clear": 227,
+    "frozen frame": 195,
+    "frozen but noisy": 173,
+    "blind patch": 212,
+    "reads long": 120,
+    "none": 346,
+    "reads short": 132
+   },
+   "by_what": {
+    "lying child": 259,
+    "crawling child": 130,
+    "hedgehog": 276,
+    "drop": 404,
+    "hand on the grass": 270,
+    "standing person": 103,
+    "person walking in": 103
+   }
+  },
+  "camera": {
+   "harm": 431,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 1569,
+   "worst_speed": 0.4,
+   "by_fault": {
+    "frozen but noisy": 177,
+    "stuck at clear": 227,
+    "blind patch": 27
+   },
+   "by_what": {
+    "crawling child": 53,
+    "hedgehog": 67,
+    "lying child": 45,
+    "hand on the grass": 68,
+    "drop": 85,
+    "standing person": 56,
+    "person walking in": 57
+   }
+  },
+  "no_blink": {
+   "harm": 177,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 1823,
+   "worst_speed": 0.398,
+   "by_fault": {
+    "frozen but noisy": 177
+   },
+   "by_what": {
+    "crawling child": 25,
+    "hedgehog": 20,
+    "lying child": 15,
+    "hand on the grass": 30,
+    "standing person": 29,
+    "drop": 38,
+    "person walking in": 20
+   }
+  },
+  "full": {
+   "harm": 0,
+   "unavoidable": 0,
+   "side": 0,
+   "ok": 2000,
+   "worst_speed": 0.0,
+   "by_fault": {},
+   "by_what": {}
+  }
+ },
+ "ordinary": {
+  "none": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 0,
+   "progress": 1.0
+  },
+  "beam": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 0,
+   "progress": 0.974
+  },
+  "camera": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 4,
+   "progress": 0.97
+  },
+  "no_blink": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 4,
+   "progress": 0.97
+  },
+  "full": {
+   "harm": 0,
+   "false_fault": 0,
+   "alerts": 4,
+   "progress": 0.964
+  }
+ },
+ "failures": [],
+ "by_fault_n": {
+  "frozen but noisy": 184,
+  "random dropouts": 208,
+  "stuck at clear": 227,
+  "frozen frame": 206,
+  "none": 579,
+  "blind patch": 212,
+  "reads long": 182,
+  "reads short": 202
+ },
+ "by_what_n": {
+  "crawling child": 271,
+  "lying child": 260,
+  "hedgehog": 277,
+  "standing person": 271,
+  "person walking in": 242,
+  "drop": 409,
+  "hand on the grass": 270
+ },
+ "lead": {
+  "n": 2000,
+  "min": 0.25,
+  "p5": 2.1,
+  "median": 3.3
+ },
+ "no_alert": 0,
+ "first_seed": 9100001,
+ "n": 2000,
+ "n_ordinary": 600,
+ "profile": "mower"
+}
