@@ -74,7 +74,8 @@ Anything raised that has not stayed put for a second is assumed to come towards 
 for them to react. A person can guide it over something the sensor cannot see, such as a puddle, but only while holding a button, at a slow
 creep, for 0.6 m at a time. Letting go stops it. They can never approve a raised object or a drop.
 
-**The motor needs permission.** It accepts only signed, numbered permits that expire after 0.1 s. If the software hangs, the wheels stop.
+**The motor needs permission.** It accepts only signed, numbered permits that expire after 0.1 s. If the software hangs, the wheels
+stop, and after 0.3 s the motor side raises an alarm by itself.
 
 The gate has no learned parts and reads no text, so a planner cannot talk it round.
 
@@ -124,7 +125,7 @@ Measured, not guessed. See "Beyond the assumptions" in the results.
 * **Hacked sensor firmware** that shows perfect ground *and* goes dark on cue defeats it. A test keeps this on record.
 * **Not modelled:** blade run-down, sunlight, rain, soft ground, wheel slip. The sensor is an idealised wide-angle depth ring, and needs an emitter that can be switched off.
 * **One author** wrote the gate, the main simulator and its judge. Gazebo is an outside check, but on nine scenes only. Zero found does not mean zero exist.
-* **If the safety program hangs,** the robot stops but nobody is told.
+* **If the motor side itself dies,** nobody is told. It does raise the alarm when the safety program hangs, but that alarm was added after the Gazebo runs and has not been run there.
 
 The tests changed the design. An early version hit people who walked in from the side, drove off while someone stood just out of view, and hesitated
 over single lost rays. A failure search and a log replay found these. The fixes were made before the final test.
@@ -141,7 +142,7 @@ pip install -e .[dev]
 python -m provenground.replay     # replay five recorded logs through the gate, a few seconds
 python -m provenground.demo       # the four situations
 python -m provenground.attacks    # 19 bypass attempts
-python -m pytest -q               # 50 tests, about 30 s
+python -m pytest -q               # 53 tests, about 30 s
 ```
 
 See the difference one rule makes, on the same log:

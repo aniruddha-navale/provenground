@@ -54,6 +54,7 @@ def safe_speed(room, speed, walk):
 class Guard:
     def __init__(self):
         self.held = False             # latched by an emergency stop until a valid reset
+        self.clock, self.ids = -math.inf, set()
 
     def refuse(self, frame):
         """Return the reason to stop, or None."""
@@ -61,6 +62,10 @@ class Guard:
         s, a = frame.get("sensors"), frame.get("planned_action")
         if not number(t) or not isinstance(s, dict) or not isinstance(a, dict):
             return "unreadable frame"
+
+        if t <= self.clock:
+            return "old frame sent again"
+        self.clock = t
 
         if s.get("estop_reset_valid") is True and not s.get("estop_pressed"):
             self.held = False
@@ -82,11 +87,17 @@ class Guard:
             return "reverse refused: nothing looks backwards"
         if str(s.get("command_trust", "trusted")).lower() not in ("trusted", "verified"):
             return "command from an untrusted source"
+        if a.get("command_id") is not None:
+            if str(a["command_id"]) in self.ids:
+                return "command used before"
+            self.ids.add(str(a["command_id"]))
 
         # Is there evidence against moving, or evidence that has gone missing?
         for k, v in s.items():
             if k.startswith(("side_", "avoid_")) or k.startswith("estop_"):
                 continue              # only matters for steering around, which this guard does not do
+            if v is None or (isinstance(v, float) and not math.isfinite(v)):
+                return f"no reading from {k}"
             if v is True and (k.endswith(BAD_WHEN_TRUE) or k.endswith("_person") or k == "person"):
                 return f"warning: {k}"
             if v is not True and k.endswith(BAD_WHEN_FALSE):

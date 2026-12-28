@@ -13,6 +13,7 @@ flowchart LR
 ```
 
 The gate and the motor guard are separate programs. If the gate crashes or hangs, its permits run out after 0.1 s and the motor node sends zero.
+After 0.3 s it also publishes `true` on `/provenground/alarm`, so a buzzer or phone can call someone.
 
 ## Set up
 

@@ -60,7 +60,7 @@ def altered():
 
 def hang():
     _, _, m, _, t = _live()
-    return m.output(t - D.dt)[0] > 0 and m.output(t + .12) == (0., 0.)
+    return m.output(t - D.dt)[0] > 0 and m.output(t + .12) == (0., 0.) and m.alarm(t + .4)
 
 
 def flood():

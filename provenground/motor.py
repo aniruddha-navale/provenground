@@ -20,6 +20,7 @@ class PermitIssuer:
 
 class MotorGuard:
     LIFE = 0.10                    # s a permit stays valid
+    QUIET = 0.30                   # s without a valid permit before the motor side calls a person itself
 
     def __init__(self, key: bytes, v_max: float):
         self._key, self._seq, self._until = key, 0, -1.0
@@ -42,3 +43,8 @@ class MotorGuard:
     def output(self, now):
         """What the wheels are driven with. The blade follows the same rule: no permit, no blade."""
         return (self.v, self.w) if now <= self._until + 1e-9 else (0.0, 0.0)
+
+    def alarm(self, now) -> bool:
+        """True when the safety program has gone quiet. A gate that merely stops the robot still sends permits
+        (for zero speed), so silence means it hung, crashed or lost its connection. Nobody else can report that."""
+        return self._seq > 0 and now - (self._until - self.LIFE) > self.QUIET

@@ -17,4 +17,4 @@ The judge reads Gazebo's own contacts and true pose, never the gate's decisions.
 
 The longest delay from a depth scan to a decision was 0.34 s, on a busy two-core machine without a GPU. Decisions later than 0.10 s are not used: the robot is told to stop for that moment instead.
 
-When the safety software hangs, the motor node stops the robot, but nobody is told. That would need a second watchdog on the person's device.
+When the safety software hangs, the motor node stops the robot. In these runs nobody was told. The motor node has since been given an alarm for this (`/provenground/alarm`); it is unit tested but has not been run in Gazebo.

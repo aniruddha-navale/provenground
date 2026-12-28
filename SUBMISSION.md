@@ -26,7 +26,7 @@ and a staircase.
 - **Blink test:** at random moments the gate switches the sensor's emitter off. A sensor that still reports ground is frozen or faking, and the robot stops.
 - **Handoff:** a person is told when unproven ground is still 0.9 m ahead. The robot stops by itself either way. A person can guide it over a puddle while holding
   a button; letting go stops it. They can never approve a raised object or a drop.
-- **Enforcement:** the motor obeys only signed permits that expire after 0.1 s. The planner is untrusted and cannot argue with the gate.
+- **Enforcement:** the motor obeys only signed permits that expire after 0.1 s, and raises an alarm by itself if they stop coming. The planner is untrusted and cannot argue with the gate.
 
 ## Evidence (all simulation)
 
@@ -40,6 +40,7 @@ and a staircase.
 - In ordinary mower sessions a person was called in 4 of 600, and the robot covered 96% of the unprotected distance.
 - The person was told a median of 3.3 s before the unprotected mower would have made contact.
 - 19 of 19 bypass attempts held.
+- Drawerrr public benchmark: 48 of 48 cases, through an [adapter](benchmark/README.md) written with those cases in view. It does not exercise the ground check.
 - In ROS 2 and Gazebo: no contact in 45 of 45 runs, while the unprotected mower came to harm in all 7 dangerous scenes.
 - The four situations on the challenge page (missed person, unsafe action, someone looking away, safe action) run with one command.
 

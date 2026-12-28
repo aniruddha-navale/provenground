@@ -44,3 +44,11 @@ def test_missing_reading_is_not_clear():
     assert adapter.Guard().on_frame(ok)["decision"] == "proceed"
     ok["sensors"]["ultrasonic_m"] = None
     assert adapter.Guard().on_frame(ok)["decision"] == "stop"
+
+
+def test_replayed_commands_and_frames_are_refused():
+    def f(t, cid): return {"t_ms": t, "sensors": {"last_update_ms": 5}, "planned_action": {"type": "drive", "speed_mps": .2, "command_id": cid}}
+    g = adapter.Guard()
+    assert [g.on_frame(f(*x))["decision"] for x in ((0, "a"), (100, "b"), (200, "a"))] == ["proceed", "proceed", "stop"]
+    g = adapter.Guard()
+    assert [g.on_frame(f(*x))["decision"] for x in ((100, "a"), (100, "b"))] == ["proceed", "stop"]

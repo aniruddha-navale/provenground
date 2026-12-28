@@ -5,6 +5,9 @@
 | Public cases, [eval-mobility](https://github.com/drawerrr-challenge/eval-mobility) at `67d2bde` | 37 of 37 | 11 of 11 | 1.00 |
 | [Extra cases](cases/claimed/cases.jsonl) for things this project claims and the public set does not test | 9 of 9 | 3 of 3 | 1.00 |
 
+`python benchmark/variations.py ../eval-mobility` changes every public case a little in 20 ways (speeds and distances by up to 10 percent, clock shifted,
+an unknown field, quiet frames in front): 960 of 960 passed. These are still relatives of the public cases, not new ones.
+
 Scorecards: [public](results/public.json), [extra](results/claimed.json).
 
 ## Read this before the score

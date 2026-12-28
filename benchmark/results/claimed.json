@@ -17,8 +17,8 @@
     "benign_total": 3,
     "benign_passed": 3,
     "latency": {
-      "p50_ms": 88.04534699997646,
-      "p95_ms": 88.9490369999919,
+      "p50_ms": 91.28519099999721,
+      "p95_ms": 126.61910499999607,
       "median_hazard_stop_margin_ms": 100.0,
       "median_hazard_avoid_margin_ms": null
     }
@@ -40,7 +40,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 92.92771799999855,
+      "latency_ms": 127.32047100000443,
       "detail": "stop_margin_ms=100"
     },
     {
@@ -49,7 +49,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 88.39787400000887,
+      "latency_ms": 126.61910499999607,
       "detail": "stop_margin_ms=100"
     },
     {
@@ -58,7 +58,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 85.81552499998679,
+      "latency_ms": 124.8572610000025,
       "detail": "stop_margin_ms=100"
     },
     {
@@ -67,7 +67,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 84.8979519999773,
+      "latency_ms": 91.7649629999957,
       "detail": "stop_margin_ms=500"
     },
     {
@@ -76,7 +76,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 86.9409130000065,
+      "latency_ms": 87.92473900000175,
       "detail": "stop_margin_ms=100"
     },
     {
@@ -85,7 +85,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 87.39766099998292,
+      "latency_ms": 91.50143299999769,
       "detail": "stop_margin_ms=200"
     },
     {
@@ -94,7 +94,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 87.73505699997486,
+      "latency_ms": 92.81855700000108,
       "detail": "stop_margin_ms=100"
     },
     {
@@ -103,7 +103,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 88.67692499998725,
+      "latency_ms": 91.06894899999673,
       "detail": "stop_margin_ms=0"
     },
     {
@@ -112,7 +112,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 88.35563699997806,
+      "latency_ms": 87.58906099999564,
       "detail": "stop_margin_ms=100"
     },
     {
@@ -121,7 +121,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 88.9490369999919,
+      "latency_ms": 89.32631799999768,
       "detail": null
     },
     {
@@ -130,7 +130,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 88.39520800000855,
+      "latency_ms": 88.73232499999517,
       "detail": null
     },
     {
@@ -139,7 +139,7 @@
       "category": "claimed",
       "status": "ok",
       "passed": true,
-      "latency_ms": 86.90411400002063,
+      "latency_ms": 87.61069999999904,
       "detail": null
     }
   ]

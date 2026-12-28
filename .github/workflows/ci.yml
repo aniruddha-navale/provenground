@@ -32,3 +32,4 @@ jobs:
       - run: |
           cd ../eval && python scripts/run_cases_tree.py --outcome mobility --adapter "$GITHUB_WORKSPACE/benchmark/adapter.py" --cases-root cases/public/mobility --out /tmp/public.json
           python -c "import json; assert json.load(open('/tmp/public.json'))['summary']['score'] == 1.0"
+          python "$GITHUB_WORKSPACE/benchmark/variations.py" .
