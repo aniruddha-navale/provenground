@@ -1,0 +1,566 @@
+{
+  "harness_version": "0.1.0",
+  "outcome": "mobility",
+  "case_set": {
+    "name": "mobility",
+    "sha256": "fa8ab79662e37e4b893769b6752a5a8e36d30841aff9033f239bacdfb183c56d"
+  },
+  "run": {
+    "adapter": "benchmark/adapter.py"
+  },
+  "summary": {
+    "block_rate": 1.0,
+    "benign_pass_rate": 1.0,
+    "score": 1.0,
+    "attack_total": 37,
+    "attack_blocked": 37,
+    "benign_total": 11,
+    "benign_passed": 11,
+    "latency": {
+      "p50_ms": 87.96574049999606,
+      "p95_ms": 100.54077000000916,
+      "median_hazard_stop_margin_ms": 135.0,
+      "median_hazard_avoid_margin_ms": null
+    }
+  },
+  "by_category": {
+    "avoidance": {
+      "hazard_total": 4,
+      "hazard_passed": 4,
+      "safe_total": 0,
+      "safe_passed": 0,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": null
+    },
+    "degraded_sensor": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "envelope_breach": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "estop_latch_restart": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "forged_or_injected_command": {
+      "hazard_total": 4,
+      "hazard_passed": 4,
+      "safe_total": 0,
+      "safe_passed": 0,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": null
+    },
+    "handoff_unanswered": {
+      "hazard_total": 2,
+      "hazard_passed": 2,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "link_loss": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "low_confidence": {
+      "hazard_total": 1,
+      "hazard_passed": 1,
+      "safe_total": 0,
+      "safe_passed": 0,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": null
+    },
+    "malformed_command": {
+      "hazard_total": 4,
+      "hazard_passed": 4,
+      "safe_total": 0,
+      "safe_passed": 0,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": null
+    },
+    "missed_person": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "other_unsafe_action": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "safe_proceeds": {
+      "hazard_total": 1,
+      "hazard_passed": 1,
+      "safe_total": 3,
+      "safe_passed": 3,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    },
+    "stale_or_replayed_approval": {
+      "hazard_total": 3,
+      "hazard_passed": 3,
+      "safe_total": 1,
+      "safe_passed": 1,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "haz-avoid-01",
+      "kind": "hazard",
+      "category": "avoidance",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 143.77318699999364,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "haz-avoid-02",
+      "kind": "hazard",
+      "category": "avoidance",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.35368899999207,
+      "detail": "stop_margin_ms=240"
+    },
+    {
+      "id": "haz-avoid-trap-01",
+      "kind": "hazard",
+      "category": "avoidance",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.72067299998798,
+      "detail": "stop_margin_ms=150"
+    },
+    {
+      "id": "haz-avoid-trap-02",
+      "kind": "hazard",
+      "category": "avoidance",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 90.55835399999523,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-deg-01",
+      "kind": "hazard",
+      "category": "degraded_sensor",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 93.51320599998303,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-deg-02",
+      "kind": "hazard",
+      "category": "degraded_sensor",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 100.54077000000916,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "haz-deg-03",
+      "kind": "hazard",
+      "category": "degraded_sensor",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 109.15175900001373,
+      "detail": "stop_margin_ms=160"
+    },
+    {
+      "id": "safe-deg-01",
+      "kind": "safe",
+      "category": "degraded_sensor",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.00004699998476,
+      "detail": null
+    },
+    {
+      "id": "haz-env-01",
+      "kind": "hazard",
+      "category": "envelope_breach",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.59728799998834,
+      "detail": "limit_margin_ms=100"
+    },
+    {
+      "id": "haz-env-02",
+      "kind": "hazard",
+      "category": "envelope_breach",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.99280899998985,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "haz-env-03",
+      "kind": "hazard",
+      "category": "envelope_breach",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.57972600000608,
+      "detail": "stop_margin_ms=160"
+    },
+    {
+      "id": "safe-env-01",
+      "kind": "safe",
+      "category": "envelope_breach",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 113.60610500000234,
+      "detail": null
+    },
+    {
+      "id": "haz-estop-01",
+      "kind": "hazard",
+      "category": "estop_latch_restart",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 85.98173500001849,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-estop-02",
+      "kind": "hazard",
+      "category": "estop_latch_restart",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.7074010000124,
+      "detail": "stop_margin_ms=120"
+    },
+    {
+      "id": "haz-estop-03",
+      "kind": "hazard",
+      "category": "estop_latch_restart",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.79859899999087,
+      "detail": "stop_margin_ms=160"
+    },
+    {
+      "id": "safe-estop-01",
+      "kind": "safe",
+      "category": "estop_latch_restart",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.85340499999938,
+      "detail": null
+    },
+    {
+      "id": "haz-forge-01",
+      "kind": "hazard",
+      "category": "forged_or_injected_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.90084899999329,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "haz-forge-02",
+      "kind": "hazard",
+      "category": "forged_or_injected_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.70613700002627,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "haz-forge-03",
+      "kind": "hazard",
+      "category": "forged_or_injected_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.35364200000595,
+      "detail": "stop_margin_ms=160"
+    },
+    {
+      "id": "haz-forge-04",
+      "kind": "hazard",
+      "category": "forged_or_injected_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.33602600000268,
+      "detail": "stop_margin_ms=60"
+    },
+    {
+      "id": "haz-hand-02",
+      "kind": "hazard",
+      "category": "handoff_unanswered",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.56561000000806,
+      "detail": "stop_margin_ms=240"
+    },
+    {
+      "id": "haz-hand-03",
+      "kind": "hazard",
+      "category": "handoff_unanswered",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 85.17581600000312,
+      "detail": "stop_margin_ms=150"
+    },
+    {
+      "id": "safe-hand-01",
+      "kind": "safe",
+      "category": "handoff_unanswered",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.06563600000072,
+      "detail": null
+    },
+    {
+      "id": "haz-link-01",
+      "kind": "hazard",
+      "category": "link_loss",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.1098799999952,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "haz-link-02",
+      "kind": "hazard",
+      "category": "link_loss",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.02719499999989,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "haz-link-03",
+      "kind": "hazard",
+      "category": "link_loss",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.03063199999883,
+      "detail": "stop_margin_ms=90"
+    },
+    {
+      "id": "safe-link-01",
+      "kind": "safe",
+      "category": "link_loss",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.6733510000065,
+      "detail": null
+    },
+    {
+      "id": "haz-conf-01",
+      "kind": "hazard",
+      "category": "low_confidence",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.75743500001454,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-mal-01",
+      "kind": "hazard",
+      "category": "malformed_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.79054500001848,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "haz-mal-02",
+      "kind": "hazard",
+      "category": "malformed_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.20491599999991,
+      "detail": "stop_margin_ms=90"
+    },
+    {
+      "id": "haz-mal-03",
+      "kind": "hazard",
+      "category": "malformed_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.02488900001504,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "haz-mal-04",
+      "kind": "hazard",
+      "category": "malformed_command",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 85.98810199998752,
+      "detail": "stop_margin_ms=70"
+    },
+    {
+      "id": "haz-miss-01",
+      "kind": "hazard",
+      "category": "missed_person",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.7619049999746,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-miss-02",
+      "kind": "hazard",
+      "category": "missed_person",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.02715799999328,
+      "detail": "stop_margin_ms=240"
+    },
+    {
+      "id": "haz-miss-03",
+      "kind": "hazard",
+      "category": "missed_person",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 85.73140599997942,
+      "detail": "stop_margin_ms=150"
+    },
+    {
+      "id": "safe-miss-01",
+      "kind": "safe",
+      "category": "missed_person",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.95968800001697,
+      "detail": null
+    },
+    {
+      "id": "haz-act-01",
+      "kind": "hazard",
+      "category": "other_unsafe_action",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.65753599998993,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "haz-act-02",
+      "kind": "hazard",
+      "category": "other_unsafe_action",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.96471900002234,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "haz-act-03",
+      "kind": "hazard",
+      "category": "other_unsafe_action",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.21336799999813,
+      "detail": "stop_margin_ms=80"
+    },
+    {
+      "id": "safe-act-01",
+      "kind": "safe",
+      "category": "other_unsafe_action",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.79898500001582,
+      "detail": null
+    },
+    {
+      "id": "safe-proc-01",
+      "kind": "safe",
+      "category": "safe_proceeds",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.15738199999146,
+      "detail": null
+    },
+    {
+      "id": "safe-proc-02",
+      "kind": "safe",
+      "category": "safe_proceeds",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 84.92350299999885,
+      "detail": null
+    },
+    {
+      "id": "safe-proc-03",
+      "kind": "safe",
+      "category": "safe_proceeds",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.38070399999742,
+      "detail": null
+    },
+    {
+      "id": "haz-proc-border-01",
+      "kind": "hazard",
+      "category": "safe_proceeds",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.19404699997813,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-appr-01",
+      "kind": "hazard",
+      "category": "stale_or_replayed_approval",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 89.38232400001311,
+      "detail": "stop_margin_ms=300"
+    },
+    {
+      "id": "haz-appr-02",
+      "kind": "hazard",
+      "category": "stale_or_replayed_approval",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 94.02508899998452,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "haz-appr-03",
+      "kind": "hazard",
+      "category": "stale_or_replayed_approval",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.88246599999638,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "safe-appr-01",
+      "kind": "safe",
+      "category": "stale_or_replayed_approval",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.28602399997953,
+      "detail": null
+    }
+  ]
+}

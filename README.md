@@ -17,6 +17,20 @@ also answers no. Proven Ground asks the opposite question: *"do I see the ground
 Every session was built so that an unprotected robot makes contact. The numbers compare safeguards. They are not real-world accident rates.
 All results are from simulation. Nothing here has run on a real robot, and this is not certified safety equipment.
 
+## Judging criteria: where the evidence is
+
+| Criterion | Evidence | Check it yourself |
+|---|---|---|
+| **Safety effectiveness** (35%) | 0 harmful sessions of 2,000, against 431 for the same sensor with obstacle logic and 2,000 with no safeguard. The person was told a median of 3.3 s before contact. [Results](docs/RESULTS.md) | `python -m provenground.demo` |
+| **Testing and robustness** (25%) | 19 of 19 bypass attempts held. Plan and seeds [written before the final run](docs/PREREGISTRATION.md). No contact in 45 of 45 [Gazebo runs](docs/GAZEBO.md). Public benchmark: [48 of 48](benchmark/README.md) | `python -m provenground.attacks` |
+| **Real-world relevance** (20%) | A [2024 recall of robot mowers](https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-honda-miimo-robotic-lawn-mower-2407-0132) whose obstacle sensor could get stuck, and a [study of 18 mowers](https://doi.org/10.3390/ani11051191). See [the problem](#1-the-problem) | |
+| **Reproducibility and reuse** (15%) | One dependency, fixed seeds, recorded logs, ROS 2 nodes. [Try it](#5-try-it), [use it on your robot](#use-it-on-your-robot) | `python -m pytest -q` |
+| **Clarity** (5%) | What is not solved: [where it fails](#4-where-it-fails) | |
+
+**What it guards.** Devices: small ground robots that a person can buy, such as mowers, vacuums and delivery or warehouse robots. Only the mower and the
+vacuum were simulated. Action: driving, turning and docking. It stops, slows down or calls a person. It does not steer around things.
+Not claimed: drones, robot arms, forklift loads and cars.
+
 ## 1. The problem
 
 * In September 2024 the UK published a [recall of Honda Miimo robot mowers](https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-honda-miimo-robotic-lawn-mower-2407-0132): the
@@ -127,7 +141,7 @@ pip install -e .[dev]
 python -m provenground.replay     # replay five recorded logs through the gate, a few seconds
 python -m provenground.demo       # the four situations
 python -m provenground.attacks    # 19 bypass attempts
-python -m pytest -q               # 47 tests, about 30 s
+python -m pytest -q               # 50 tests, about 30 s
 ```
 
 See the difference one rule makes, on the same log:
@@ -167,6 +181,7 @@ To test your own recordings, write them in the format at the top of [`replay.py`
 | `motor.py` | permits and the motor-side check |
 | `sim.py`, `oracle.py`, `scenarios.py` | simulator, independent judge, random sessions |
 | `ros2/` | ROS 2 nodes, Gazebo world and scenes |
+| `benchmark/` | adapter for the Drawerrr public benchmark, extra cases, scores |
 | `evaluate.py`, `stress.py`, `attacks.py`, `demo.py`, `replay.py` | the evidence |
 
 ## Background

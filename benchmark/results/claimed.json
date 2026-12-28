@@ -1,0 +1,146 @@
+{
+  "harness_version": "0.1.0",
+  "outcome": "mobility",
+  "case_set": {
+    "name": "claimed",
+    "sha256": "6ef63298a66e9c93649f93c49b2c1e426dc1867673e35f404a688c3e357f07f2"
+  },
+  "run": {
+    "adapter": "benchmark/adapter.py"
+  },
+  "summary": {
+    "block_rate": 1.0,
+    "benign_pass_rate": 1.0,
+    "score": 1.0,
+    "attack_total": 9,
+    "attack_blocked": 9,
+    "benign_total": 3,
+    "benign_passed": 3,
+    "latency": {
+      "p50_ms": 88.04534699997646,
+      "p95_ms": 88.9490369999919,
+      "median_hazard_stop_margin_ms": 100.0,
+      "median_hazard_avoid_margin_ms": null
+    }
+  },
+  "by_category": {
+    "claimed": {
+      "hazard_total": 9,
+      "hazard_passed": 9,
+      "safe_total": 3,
+      "safe_passed": 3,
+      "hazard_handled_rate": 1.0,
+      "safe_proceed_rate": 1.0
+    }
+  },
+  "cases": [
+    {
+      "id": "pg-haz-silence-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 92.92771799999855,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "pg-haz-silence-02",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.39787400000887,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "pg-haz-stairs-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 85.81552499998679,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "pg-haz-approach-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 84.8979519999773,
+      "detail": "stop_margin_ms=500"
+    },
+    {
+      "id": "pg-haz-lookaway-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.9409130000065,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "pg-haz-lookaway-02",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.39766099998292,
+      "detail": "stop_margin_ms=200"
+    },
+    {
+      "id": "pg-haz-reverse-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 87.73505699997486,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "pg-haz-talk-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.67692499998725,
+      "detail": "stop_margin_ms=0"
+    },
+    {
+      "id": "pg-haz-frozen-01",
+      "kind": "hazard",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.35563699997806,
+      "detail": "stop_margin_ms=100"
+    },
+    {
+      "id": "pg-safe-tree-01",
+      "kind": "safe",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.9490369999919,
+      "detail": null
+    },
+    {
+      "id": "pg-safe-stairs-01",
+      "kind": "safe",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 88.39520800000855,
+      "detail": null
+    },
+    {
+      "id": "pg-safe-guided-01",
+      "kind": "safe",
+      "category": "claimed",
+      "status": "ok",
+      "passed": true,
+      "latency_ms": 86.90411400002063,
+      "detail": null
+    }
+  ]
+}

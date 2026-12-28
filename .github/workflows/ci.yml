@@ -17,3 +17,18 @@ jobs:
       - run: python -m provenground.attacks
       - run: python -m provenground.demo
       - run: python -m provenground.replay
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git clone -q https://github.com/drawerrr-challenge/eval-harness-core ../core
+          git clone -q https://github.com/drawerrr-challenge/eval-mobility ../eval
+          git -C ../eval checkout -q 67d2bde
+          pip install ../core pytest -e . && pip install --no-deps -e ../eval
+      - run: |
+          cd ../eval && python scripts/run_cases_tree.py --outcome mobility --adapter "$GITHUB_WORKSPACE/benchmark/adapter.py" --cases-root cases/public/mobility --out /tmp/public.json
+          python -c "import json; assert json.load(open('/tmp/public.json'))['summary']['score'] == 1.0"
